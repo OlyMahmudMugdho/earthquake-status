@@ -1,0 +1,374 @@
+:root {
+  --bg-primary: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f3f4f6;
+  --bg-input: #ffffff;
+  --bg-toggle: #e5e7eb;
+  --bg-toggle-hover: #d1d5db;
+  --border-color: #e5e7eb;
+  --border-input: #d1d5db;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  --accent-blue: #2563eb;
+  --accent-blue-light: #dbeafe;
+  --accent-red: #dc2626;
+  --accent-red-light: #fee2e2;
+  --accent-orange: #ea580c;
+  --accent-orange-light: #ffedd5;
+  --accent-purple: #9333ea;
+  --accent-purple-light: #f3e8ff;
+  --accent-green: #16a34a;
+  --accent-green-light: #dcfce7;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode {
+  --bg-primary: #111827;
+  --bg-card: #1f2937;
+  --bg-card-hover: #374151;
+  --bg-input: #374151;
+  --bg-toggle: #374151;
+  --bg-toggle-hover: #4b5563;
+  --border-color: #374151;
+  --border-input: #4b5563;
+  --text-primary: #f9fafb;
+  --text-secondary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --text-light: #6b7280;
+  --accent-blue: #3b82f6;
+  --accent-blue-light: rgba(59, 130, 246, 0.2);
+  --accent-red: #f87171;
+  --accent-red-light: rgba(248, 113, 113, 0.2);
+  --accent-orange: #fb923c;
+  --accent-orange-light: rgba(251, 146, 60, 0.2);
+  --accent-purple: #a855f7;
+  --accent-purple-light: rgba(168, 85, 247, 0.2);
+  --accent-green: #4ade80;
+  --accent-green-light: rgba(74, 222, 128, 0.2);
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.input-field {
+  background-color: var(--bg-input);
+  border-color: var(--border-input);
+  color: var(--text-primary);
+}
+
+.input-field:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-light { color: var(--text-light); }
+
+.theme-toggle {
+  background-color: var(--bg-toggle);
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-toggle-hover);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.earthquake-card {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.earthquake-card.loaded {
+  opacity: 1;
+}
+
+.earthquake-card.loaded:hover {
+  animation: shake 0.5s ease;
+}
+
+.earthquake-card.selected {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.pulse-dot {
+  position: relative;
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.magnitude-badge {
+  transition: transform 0.2s ease;
+}
+
+.magnitude-badge:hover {
+  transform: scale(1.1);
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.stats-card {
+  animation: slideIn 0.6s ease forwards;
+  opacity: 0;
+}
+
+.stats-card:nth-child(1) { animation-delay: 0.1s; }
+.stats-card:nth-child(2) { animation-delay: 0.2s; }
+.stats-card:nth-child(3) { animation-delay: 0.3s; }
+.stats-card:nth-child(4) { animation-delay: 0.4s; }
+
+.stat-icon-blue { background-color: var(--accent-blue-light); color: var(--accent-blue); }
+.stat-icon-red { background-color: var(--accent-red-light); color: var(--accent-red); }
+.stat-icon-orange { background-color: var(--accent-orange-light); color: var(--accent-orange); }
+.stat-icon-purple { background-color: var(--accent-purple-light); color: var(--accent-purple); }
+
+.stat-value-blue { color: var(--accent-blue); }
+.stat-value-red { color: var(--accent-red); }
+.stat-value-orange { color: var(--accent-orange); }
+.stat-value-purple { color: var(--accent-purple); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--text-light); border-radius: 3px; }
+
+.dark-mode .leaflet-tile {
+  filter: brightness(0.8) invert(1) contrast(0.9) hue-rotate(180deg) saturate(0.8);
+}
+
+.dark-mode .leaflet-container {
+  background: #1f2937;
+}
+
+.earthquake-marker {
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.earthquake-marker:hover {
+  transform: scale(1.2);
+  z-index: 1000 !important;
+}
+
+.earthquake-marker.selected {
+  animation: bounce 0.5s ease infinite;
+  z-index: 1000 !important;
+}
+
+.marker-cluster {
+  background-clip: padding-box;
+  border-radius: 50%;
+}
+
+.marker-cluster div {
+  width: 30px;
+  height: 30px;
+  margin-left: 5px;
+  margin-top: 5px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-cluster-small {
+  background-color: rgba(34, 197, 94, 0.6);
+}
+.marker-cluster-small div {
+  background-color: rgba(34, 197, 94, 0.8);
+}
+
+.marker-cluster-medium {
+  background-color: rgba(251, 146, 60, 0.6);
+}
+.marker-cluster-medium div {
+  background-color: rgba(251, 146, 60, 0.8);
+}
+
+.marker-cluster-large {
+  background-color: rgba(239, 68, 68, 0.6);
+}
+.marker-cluster-large div {
+  background-color: rgba(239, 68, 68, 0.8);
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-card);
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+}
+
+.map-legend {
+  background: var(--bg-card);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.legend-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+}
+
+.view-toggle-btn {
+  transition: all 0.2s ease;
+}
+
+.view-toggle-btn.active {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.view-toggle-btn:not(.active) {
+  background-color: var(--bg-toggle);
+  color: var(--text-secondary);
+}
+
+.map-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-control-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.map-control-btn:hover {
+  background: var(--bg-card-hover);
+}
+
+.map-control-btn.active {
+  background: var(--accent-blue);
+  color: white;
+  border-color: var(--accent-blue);
+}
+
+.recent-indicator {
+  position: relative;
+}
+
+.recent-indicator::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.split-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .split-view {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list-container {
+  max-height: 500px;
+  overflow-y: auto;
+}
